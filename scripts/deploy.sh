@@ -53,10 +53,12 @@ sudo systemctl is-active --quiet portfolio-backend
 sudo systemctl is-active --quiet portfolio-frontend
 
 curl --fail --silent --show-error \
+  --retry 15 --retry-connrefused --retry-delay 2 --max-time 3 \
   -H 'Host: localhost' \
   http://127.0.0.1:8000/api/home/ > /dev/null
 
 curl --fail --silent --show-error \
+  --retry 15 --retry-connrefused --retry-delay 2 --max-time 3 \
   http://127.0.0.1:3000/ > /dev/null
 
 echo "Deployment completed successfully."
